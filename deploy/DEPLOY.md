@@ -83,12 +83,12 @@ What `./deploy/install.sh` does automatically:
 ```
 Open: `http://<vm-tailscale-name>.<your-tailnet>.ts.net:3001`
 
-### Option B — Automatic Private HTTPS via `tailscale serve` (recommended)
+### Option B — Automatic Private HTTPS via `tailscale serve`
 ```bash
 ./deploy/install.sh --host 127.0.0.1 --port 3001
 sudo tailscale serve --bg 3001
 ```
-Open: `https://<vm-tailscale-name>.<your-tailnet>.ts.net` (valid TLS cert, zero open ports on the VM's LAN/WAN interface).
+Open: `https://<vm-tailscale-name>.<your-tailnet>.ts.net` (valid TLS cert, zero open ports on the VM's LAN/WAN interface). Skip this option if another service (such as VS Code Server) already uses port 443 on the VM — use Option A on port `3001` instead.
 
 ### Option C — Private LAN or SSH Tunnel
 ```bash

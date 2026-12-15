@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/logo.svg" alt="procglass" width="420" />
+  <img src="docs/logo.svg" alt="procglass" width="460" />
 </p>
 
 <p align="center">
@@ -108,8 +108,8 @@ The idempotent installer verifies Node 24+, builds the app, writes `.env` (defau
 > **Important:** `procglass` has **no built-in authentication** and displays live host details (running processes, listening ports, systemd status). **Do not expose port `3001` directly to the public internet.**
 
 Recommended access patterns:
-- **Tailscale HTTPS (recommended):** `./deploy/install.sh --host 127.0.0.1 --port 3001` then `sudo tailscale serve --bg 3001`.
-- **Direct Tailscale IP:** `./deploy/install.sh --host tailscale --port 3001`.
+- **Direct Tailscale IP (simplest):** `./deploy/install.sh --host tailscale --port 3001` (also avoids conflicts if another service already uses HTTPS port 443).
+- **Tailscale HTTPS:** `./deploy/install.sh --host 127.0.0.1 --port 3001` then `sudo tailscale serve --bg 3001` (when port 443 is free).
 - **SSH tunnel:** `./deploy/install.sh --host 127.0.0.1 --port 3001` then `ssh -L 3001:127.0.0.1:3001 user@your-vm`.
 
 ---
