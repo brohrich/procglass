@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 96" fill="none">
+  <defs>
+    <linearGradient id="shellBg" x1="0" y1="0" x2="420" y2="96" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#171d2c" />
+      <stop offset="55%" stop-color="#0e111a" />
+      <stop offset="100%" stop-color="#0a0c12" />
+    </linearGradient>
+    <linearGradient id="shellRim" x1="0" y1="0" x2="420" y2="96" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.32" />
+      <stop offset="45%" stop-color="#7dd3fc" stop-opacity="0.25" />
+      <stop offset="100%" stop-color="#a78bfa" stop-opacity="0.22" />
+    </linearGradient>
+    <radialGradient id="topGlow" cx="72" cy="24" r="88" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.26" />
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="rightGlow" cx="350" cy="70" r="95" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#a78bfa" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#a78bfa" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="pulseGrad" x1="28" y1="48" x2="72" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7dd3fc" />
+      <stop offset="55%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#a78bfa" />
+    </linearGradient>
+    <linearGradient id="glassText" x1="185" y1="32" x2="310" y2="62" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#bae6fd" />
+      <stop offset="55%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#c4b5fd" />
+    </linearGradient>
+  </defs>
+
+  <!-- Outer frosted dark pill so logo looks sharp on both GitHub light & dark themes -->
+  <rect x="2" y="2" width="416" height="92" rx="24" fill="url(#shellBg)" stroke="url(#shellRim)" stroke-width="1.5" />
+  <rect x="2" y="2" width="416" height="92" rx="24" fill="url(#topGlow)" />
+  <rect x="2" y="2" width="416" height="92" rx="24" fill="url(#rightGlow)" />
+  <path d="M36 4.5H384" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1" stroke-linecap="round" />
+
+  <!-- Icon badge -->
+  <rect x="20" y="18" width="60" height="60" rx="16" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1.4" />
+  <path
+    d="M30 52H38L43 36L50 58L55.5 45H68"
+    stroke="url(#pulseGrad)"
+    stroke-width="3.4"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <circle cx="68" cy="45" r="3" fill="#e0f2fe" />
+
+  <!-- Wordmark -->
+  <text
+    x="98"
+    y="53"
+    font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+    font-size="34"
+    font-weight="700"
+    letter-spacing="-0.8"
+    fill="#f8fafc"
+  >proc<tspan fill="url(#glassText)">glass</tspan></text>
+
+  <text
+    x="100"
+    y="73"
+    font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
+    font-size="11.5"
+    letter-spacing="0.4"
+    fill="#94a3b8"
+  >/proc · SSE · node:sqlite · Linux VM dashboard</text>
+</svg>

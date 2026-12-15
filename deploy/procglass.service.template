@@ -1,0 +1,29 @@
+[Unit]
+Description=procglass Linux VM Monitoring Dashboard
+After=network-online.target tailscaled.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User={{USER}}
+Group={{GROUP}}
+WorkingDirectory={{INSTALL_DIR}}
+Environment=NODE_ENV=production
+EnvironmentFile=-{{ENV_FILE}}
+ExecStart={{NODE_BIN}} {{INSTALL_DIR}}/dist/server/index.js
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=10
+
+# Lightweight filesystem hardening (keeps /proc, /sys, ss, and systemctl readable)
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths={{DATA_DIR}}
+
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=procglass
+
+[Install]
+WantedBy=multi-user.target
