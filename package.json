@@ -1,6 +1,6 @@
 {
   "name": "procglass",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "A frosted-glass, real-time Linux VM monitoring dashboard powered by /proc, Hono, React, and built-in node:sqlite.",
   "license": "MIT",
   "private": true,

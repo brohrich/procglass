@@ -334,7 +334,7 @@ export function App() {
               { label: 'Live stream', value: 'Server-Sent Events · every 2s' },
               {
                 label: 'SQLite history',
-                value: './data/app.db · 10s sampling · 7-day retention',
+                value: './data/app.db · 10s sampling · 90-day retention',
               },
             ].map((row) => (
               <div

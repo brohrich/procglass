@@ -35,15 +35,25 @@ import {
   formatAxisTime,
   formatBytes,
   formatBytesPerSec,
-  formatClock,
+  formatTooltipTime,
 } from '@/lib/format';
 
-const RANGE_OPTIONS: { value: HistoryRange; label: string; short: string }[] = [
-  { value: '5m', label: '5 minutes', short: '5m' },
-  { value: '1h', label: '1 hour', short: '1h' },
-  { value: '6h', label: '6 hours', short: '6h' },
-  { value: '24h', label: '24 hours', short: '24h' },
+const RANGE_OPTIONS: { value: HistoryRange; label: string; title: string }[] = [
+  { value: '5m', label: '5m', title: 'Last 5 minutes' },
+  { value: '1h', label: '1h', title: 'Last 1 hour' },
+  { value: '6h', label: '6h', title: 'Last 6 hours' },
+  { value: '24h', label: '24h', title: 'Last 24 hours' },
+  { value: '7d', label: '7d', title: 'Last 7 days' },
+  { value: '30d', label: '30d', title: 'Last 30 days' },
+  { value: '60d', label: '60d', title: 'Last 60 days' },
+  { value: '90d', label: '90d', title: 'Last 90 days' },
 ];
+
+function getRefreshIntervalMs(range: HistoryRange): number {
+  if (range === '5m' || range === '1h') return 10_000;
+  if (range === '6h' || range === '24h') return 30_000;
+  return 60_000;
+}
 
 interface SeriesStats {
   min: number;
@@ -70,16 +80,17 @@ interface CustomTooltipProps {
   active?: boolean;
   payload?: ReadonlyArray<{ payload: HistorySample }>;
   metric: 'cpu' | 'memory' | 'load' | 'network' | 'disk';
+  range: HistoryRange;
 }
 
-function MetricTooltip({ active, payload, metric }: CustomTooltipProps) {
+function MetricTooltip({ active, payload, metric, range }: CustomTooltipProps) {
   const sample = payload?.[0]?.payload;
   if (!active || !sample) return null;
 
   return (
     <div className="rounded-2xl border border-white/15 border-t-white/25 bg-zinc-950/90 px-3.5 py-2.5 text-xs shadow-2xl backdrop-blur-xl">
       <p className="mb-1.5 font-mono text-[11px] tabular-nums text-zinc-400">
-        {formatClock(sample.recordedAt)}
+        {formatTooltipTime(sample.recordedAt, range)}
       </p>
       {metric === 'cpu' ? (
         <div className="space-y-1 tabular-nums">
@@ -161,7 +172,7 @@ export function HistoryTab() {
 
     const timer = setInterval(() => {
       void load(range);
-    }, 10_000);
+    }, getRefreshIntervalMs(range));
 
     return () => clearInterval(timer);
   }, [range, load]);
@@ -205,7 +216,7 @@ export function HistoryTab() {
         <div
           role="group"
           aria-label="History time range"
-          className="inline-flex w-fit items-center gap-1 rounded-full border border-white/12 border-t-white/20 bg-zinc-900/70 p-1 backdrop-blur-xl"
+          className="inline-flex max-w-full items-center gap-0.5 overflow-x-auto rounded-full border border-white/12 border-t-white/20 bg-zinc-900/70 p-1 backdrop-blur-xl"
         >
           {RANGE_OPTIONS.map((option) => {
             const active = option.value === range;
@@ -213,9 +224,11 @@ export function HistoryTab() {
               <motion.button
                 key={option.value}
                 type="button"
+                title={option.title}
+                aria-label={option.title}
                 whileTap={{ scale: 0.96 }}
                 onClick={() => setRange(option.value)}
-                className={`relative rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/70 ${
+                className={`relative shrink-0 rounded-full px-3 py-1.5 font-mono text-xs font-medium tabular-nums transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/70 ${
                   active ? 'text-white' : 'text-zinc-400 hover:text-zinc-200'
                 }`}
               >
@@ -226,10 +239,7 @@ export function HistoryTab() {
                     className="absolute inset-0 rounded-full border border-white/15 bg-white/14 shadow-sm"
                   />
                 )}
-                <span className="relative z-10 hidden sm:inline">
-                  {option.label}
-                </span>
-                <span className="relative z-10 sm:hidden">{option.short}</span>
+                <span className="relative z-10">{option.label}</span>
               </motion.button>
             );
           })}
@@ -239,8 +249,12 @@ export function HistoryTab() {
           <Badge className="w-fit gap-2 py-1 text-zinc-300 tabular-nums">
             <Database className="h-3.5 w-3.5 text-sky-300" />
             <span>
-              {samples.length} shown · {history.totalStoredSamples} stored (
-              {history.sampleIntervalSeconds}s · {history.retentionDays}d)
+              {samples.length} pts
+              {history.windowSampleCount > samples.length
+                ? ` (${history.windowSampleCount.toLocaleString()} avg'd)`
+                : ''}{' '}
+              · {history.totalStoredSamples.toLocaleString()} stored (
+              {history.retentionDays}d max)
             </span>
           </Badge>
         )}
@@ -372,6 +386,7 @@ export function HistoryTab() {
                                 }>
                               }
                               metric="cpu"
+                              range={range}
                             />
                           )}
                         />
@@ -514,6 +529,7 @@ export function HistoryTab() {
                                 }>
                               }
                               metric="memory"
+                              range={range}
                             />
                           )}
                         />
@@ -660,6 +676,7 @@ export function HistoryTab() {
                                 }>
                               }
                               metric="load"
+                              range={range}
                             />
                           )}
                         />
@@ -826,6 +843,7 @@ export function HistoryTab() {
                                   }>
                                 }
                                 metric="network"
+                                range={range}
                               />
                             )}
                           />
@@ -1008,6 +1026,7 @@ export function HistoryTab() {
                                   }>
                                 }
                                 metric="disk"
+                                range={range}
                               />
                             )}
                           />

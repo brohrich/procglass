@@ -43,9 +43,46 @@ export function formatClock(epochMs: number): string {
 }
 
 export function formatAxisTime(epochMs: number, range: HistoryRange): string {
-  return new Date(epochMs).toLocaleTimeString([], {
+  const date = new Date(epochMs);
+  if (range === '5m') {
+    return date.toLocaleTimeString([], {
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+    });
+  }
+  if (range === '1h' || range === '6h' || range === '24h') {
+    return date.toLocaleTimeString([], {
+      hour: '2-digit',
+      minute: '2-digit',
+    });
+  }
+  if (range === '7d') {
+    return date.toLocaleString([], {
+      month: 'short',
+      day: 'numeric',
+      hour: 'numeric',
+    });
+  }
+  return date.toLocaleDateString([], {
+    month: 'short',
+    day: 'numeric',
+  });
+}
+
+export function formatTooltipTime(epochMs: number, range: HistoryRange): string {
+  const date = new Date(epochMs);
+  if (range === '5m' || range === '1h') {
+    return date.toLocaleTimeString([], {
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+    });
+  }
+  return date.toLocaleString([], {
+    month: 'short',
+    day: 'numeric',
     hour: '2-digit',
     minute: '2-digit',
-    ...(range === '5m' ? { second: '2-digit' } : {}),
   });
 }

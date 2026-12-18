@@ -24,7 +24,10 @@ const api = new Hono()
     const rawRange = c.req.query('range') ?? '5m';
     if (!isHistoryRange(rawRange)) {
       return c.json(
-        { error: 'Invalid range. Expected one of: 5m, 1h, 6h, 24h.' },
+        {
+          error:
+            'Invalid range. Expected one of: 5m, 1h, 6h, 24h, 7d, 30d, 60d, 90d.',
+        },
         400,
       );
     }

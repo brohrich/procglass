@@ -15,7 +15,7 @@
 
 ---
 
-**procglass** was built to monitor **Incus VMs** (and works great on any Linux VM, homelab node, or bare-metal host) without Docker, Prometheus stacks, or heavy agents. It runs as a **single Node.js process** with **zero native C++ dependencies**, reads real telemetry straight from Linux kernel interfaces (`/proc`, `/sys`, `ss`, `systemctl`), streams live updates every 2 seconds over **Server-Sent Events (SSE)**, and stores 7 days of history in Node's built-in **`node:sqlite`**.
+**procglass** was built to monitor **Incus VMs** (and works great on any Linux VM, homelab node, or bare-metal host) without Docker, Prometheus stacks, or heavy agents. It runs as a **single Node.js process** with **zero native C++ dependencies**, reads real telemetry straight from Linux kernel interfaces (`/proc`, `/sys`, `ss`, `systemctl`), streams live updates every 2 seconds over **Server-Sent Events (SSE)**, and stores 90 days of history in Node's built-in **`node:sqlite`**.
 
 <p align="center">
   <img src="docs/screenshots/overview-desktop.png" alt="procglass Overview Dashboard" width="100%" />
@@ -34,9 +34,9 @@
   - **Listening Ports & Active TCP**: Open TCP sockets via `ss -tlpnH` with `All (0.0.0.0)` / `Tailscale` / `Local` bind-scope badges and established TCP count.
   - **Uptime & systemd Health**: Live uptime and running/active/failed `systemd` unit counts with an interactive health dialog.
   - **Top 5 Processes**: Interactive table — click any process row to open a live-updating detail dialog.
-- **Persistent History (`node:sqlite`, 10s sampling, 7-day retention)**
+- **Persistent History (`node:sqlite`, 10s sampling, 90-day retention)**
   - Interactive **Recharts** time-series area charts for **CPU**, **Memory**, **Load Average (1m)**, **Network I/O (RX/TX)**, and **Disk I/O (Read/Write)**.
-  - Smooth `5 minutes` / `1 hour` / `6 hours` / `24 hours` window switcher with automatic downsampling on long ranges.
+  - Smooth `5m` / `1h` / `6h` / `24h` / `7d` / `30d` / `60d` / `90d` window switcher with adaptive in-SQLite `GROUP BY` bucketing (~360 chart points returned in milliseconds) and automatic refresh cadence.
 - **Dark-first Frosted Glass UI**
   - Responsive bento grid designed for desktop and mobile, `tabular-nums` on every number, custom translucent scrollbars, and spring animations (`motion/react`) that honor `prefers-reduced-motion`.
 
@@ -45,7 +45,7 @@
 
 <br />
 
-#### History View (`5m / 1h / 6h / 24h`)
+#### History View (`5m` – `90d`)
 <img src="docs/screenshots/history-desktop.png" alt="procglass History Charts" width="100%" />
 
 #### Mobile Responsive View
@@ -131,7 +131,7 @@ Recommended access patterns:
 | `GET /api/health` | Status, hostname, Node version, server timestamp |
 | `GET /api/metrics/current` | Full real-time VM telemetry snapshot |
 | `GET /api/metrics/stream` | Server-Sent Events stream (`event: metrics` every 2s) |
-| `GET /api/metrics/history?range=5m\|1h\|6h\|24h` | Saved SQLite history samples (auto-downsampled above 360 points) |
+| `GET /api/metrics/history?range=5m\|1h\|6h\|24h\|7d\|30d\|60d\|90d` | Saved SQLite history samples (in-SQLite `GROUP BY` bucketing above 360 points) |
 
 ---
 
