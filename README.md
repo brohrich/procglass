@@ -99,7 +99,15 @@ Hono serves both the compiled React bundle (`dist/client/`) and `/api/*` from a 
 ./deploy/install.sh
 ```
 
-The idempotent installer verifies Node 24+, builds the app, writes `.env` (defaulting safely to your Tailscale IPv4 or `127.0.0.1`), installs a hardened `procglass.service` unit, and verifies `/api/health`. See **[deploy/DEPLOY.md](deploy/DEPLOY.md)** for full flags, Tailscale HTTPS (`tailscale serve`), updates, and troubleshooting.
+The idempotent installer verifies Node 24+, builds the app, writes `.env` (defaulting safely to your Tailscale IPv4 or `127.0.0.1`), installs a hardened `procglass.service` unit, and verifies `/api/health`.
+
+### Upgrading an existing installation
+```bash
+git pull --ff-only origin main
+./deploy/install.sh
+```
+
+Re-running `./deploy/install.sh` rebuilds, restarts `procglass.service`, and preserves your `.env` and `./data/app.db` history (SQLite schema migrations run automatically on startup). See **[deploy/DEPLOY.md](deploy/DEPLOY.md)** for full flags, Tailscale HTTPS, and troubleshooting.
 
 ---
 
